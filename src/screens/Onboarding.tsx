@@ -11,13 +11,9 @@ export function Onboarding() {
   const [block, setBlock] = useState(true);
   if (!settings) return null;
   return (
-    <main className="app fade-in" style={{ paddingBottom: 40 }}>
+    <main className="app fade-in" style={{ paddingBottom: 140 }}>
       <div className="center" style={{ marginTop: 40 }}>
-        <svg width="84" height="84" viewBox="0 0 512 512" aria-hidden="true">
-          <rect width="512" height="512" rx="112" fill="#0a0a0a" />
-          <path d="M150 400V112h132c62 0 104 40 104 96s-42 96-104 96h-62" fill="none" stroke="#c6ff3d" strokeWidth="56" strokeLinejoin="round" />
-          <path d="M220 304 160 400" stroke="#c6ff3d" strokeWidth="56" strokeLinecap="round" />
-        </svg>
+        <img src="icons/icon-192.png" width={84} height={84} alt="" style={{ borderRadius: 20 }} />
         <div className="h1" style={{ fontSize: 46, letterSpacing: 4, marginTop: 14 }}>PERFORM</div>
         <div className="muted">Strength · Conditioning · Rehabilitation</div>
       </div>
@@ -45,8 +41,8 @@ export function Onboarding() {
         <br />
         PERFORM is a training log, not medical advice. It cannot tell whether an exercise is safe for your knees — follow your physiotherapist's guidance.
       </div>
-      <button
-        className="btn primary lg block mt16"
+      <div className="floatbar"><div className="floatbar-inner"><button
+        className="btn primary lg block"
         data-testid="onb-start"
         onClick={async () => {
           if (block) await startBlock();
@@ -54,7 +50,7 @@ export function Onboarding() {
         }}
       >
         Get started
-      </button>
+      </button></div></div>
     </main>
   );
 }

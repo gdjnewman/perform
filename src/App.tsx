@@ -38,6 +38,10 @@ export function App({ updateSW }: { updateSW?: (reload?: boolean) => Promise<voi
   const route = useRoute();
   const [needRefresh, setNeedRefresh] = useState(false);
 
+  // Before setup is finished there is nothing to interrupt, so apply updates straight away.
+  useEffect(() => {
+    if (needRefresh && settings && !settings.onboarded) void updateSW?.(true);
+  }, [needRefresh, settings, updateSW]);
   useEffect(() => {
     const f = () => setNeedRefresh(true);
     window.addEventListener('perform:update', f);

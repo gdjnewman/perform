@@ -315,3 +315,27 @@ test('light theme and readable layout at small phone width', async ({ browser })
   await noHScroll(page);
   await ctx.close();
 });
+
+test('touch scrolling works with a finger swipe (onboarding, home, workout)', async ({ page, context }) => {
+  const swipe = async () => {
+    const cdp = await context.newCDPSession(page);
+    const tp = (y: number) => [{ x: 200, y }];
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp(600) });
+    for (let y = 590; y >= 150; y -= 20) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: tp(y) });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(400);
+    return page.evaluate(() => scrollY);
+  };
+  await page.goto('/');
+  await expect(page.getByTestId('onb-start')).toBeInViewport();
+  expect(await swipe()).toBeGreaterThan(100);
+  await page.getByTestId('onb-name').fill('Alex');
+  await page.getByTestId('onb-start').click();
+  await expect(page.getByText(', Alex')).toBeVisible();
+  expect(await swipe()).toBeGreaterThan(100);
+  await startA(page);
+  expect(await swipe()).toBeGreaterThan(100);
+});
